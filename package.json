@@ -44,7 +44,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/buddy/ssh2.git"
+    "url": "git+https://github.com/buddy/ssh2.git"
   },
   "publishConfig": {
     "access": "public"
