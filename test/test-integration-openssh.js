@@ -9,6 +9,7 @@ const { join } = require('path');
 const readline = require('readline');
 
 const Server = require('../lib/server.js');
+const { mlkem768x25519Supported } = require('../lib/protocol/constants.js');
 
 const {
   fixture,
@@ -220,6 +221,56 @@ const supportsDSA = /^[0-8]\.[0-9]+|9\.[0-7]/.test(opensshVer);
     }));
   }));
 });
+
+
+// Post-quantum hybrid key exchange, in OpenSSH since 9.9. The server offers
+// nothing else, so the connection is only made if both ends agree on it
+{
+  const m = /^(\d+)\.(\d+)/.exec(opensshVer);
+  const major = +m[1];
+  const minor = +m[2];
+  if (mlkem768x25519Supported && (major > 9 || (major === 9 && minor >= 9))) {
+    const kex = 'mlkem768x25519-sha256';
+    const clientKey = fixtureKey('openssh_new_rsa');
+    const username = 'KeyUser';
+    const { server } = setup(
+      `${kex} key exchange`,
+      {
+        client: {
+          username,
+          privateKeyPath: clientKey.fullPath,
+        },
+        server: {
+          hostKeys: [ fixture('ssh_host_rsa_key') ],
+          algorithms: { kex: [ kex ] },
+        },
+        debug,
+      }
+    );
+
+    server.on('connection', mustCall((conn) => {
+      conn.on('handshake', mustCall((negotiated) => {
+        assert.strictEqual(negotiated.kex, kex, 'Wrong kex');
+      })).on('authentication', mustCallAtLeast((ctx) => {
+        if (ctx.method === 'none')
+          return ctx.reject();
+        assert(ctx.method === 'publickey',
+               `Wrong auth method: ${ctx.method}`);
+        ctx.accept();
+      }, 2)).on('ready', mustCall(() => {
+        conn.on('session', mustCall((accept, reject) => {
+          accept().on('exec', mustCall((accept, reject) => {
+            const stream = accept();
+            stream.exit(0);
+            stream.end();
+          }));
+        }));
+      }));
+    }));
+  } else {
+    console.log('Skipping mlkem768x25519-sha256 test');
+  }
+}
 
 
 // Various edge cases
