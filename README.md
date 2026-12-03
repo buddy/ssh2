@@ -1125,7 +1125,7 @@ You can find more examples in the `examples` directory of this repository.
 
         * **localUsername** - _string_ - The local username provided by the client.
 
-        * **signature** - _Buffer_ - This contains a signature to be verified that is passed to (along with the blob) `key.verify()` where `key` is a public key parsed with [`parseKey()`](#utilities).
+        * **signature** - _Buffer_ - This contains a signature to be verified that is passed to (along with the blob) `key.verify()` where `key` is a public key parsed with [`parseKey()`](#utilities). `accept()` checks it as well and rejects the attempt if it was not made with `key`; whether that host key is one to trust is still for the application to decide.
 
         * **hashAlgo** - _mixed_ - This is either `undefined` or a _string_ containing an explicit hash algorithm to be used during verification (passed to `key.verify()`).
 
@@ -1151,7 +1151,7 @@ You can find more examples in the `examples` directory of this repository.
 
             * **data** - _Buffer_ - The actual key data.
 
-        * **signature** - _mixed_ - If the value is `undefined`, the client is only checking the validity of the `key`. If the value is a _Buffer_, then this contains a signature to be verified that is passed to (along with the blob) `key.verify()` where `key` is a public key parsed with [`parseKey()`](#utilities).
+        * **signature** - _mixed_ - If the value is `undefined`, the client is only checking the validity of the `key`. If the value is a _Buffer_, then this contains a signature to be verified that is passed to (along with the blob) `key.verify()` where `key` is a public key parsed with [`parseKey()`](#utilities). `accept()` checks it as well: with a signature that was not made with `key` it rejects the attempt instead, so recognizing the public key is enough for the application to do.
 
         * **hashAlgo** - _mixed_ - This is either `undefined` or a _string_ containing an explicit hash algorithm to be used during verification (passed to `key.verify()`).
 
