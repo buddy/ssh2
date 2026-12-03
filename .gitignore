@@ -1,0 +1,5 @@
+node_modules/
+lib/protocol/crypto/build/
+package-lock.json
+.eslintcache
+.idea/

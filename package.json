@@ -1,8 +1,8 @@
 {
-  "name": "ssh2",
-  "version": "1.17.0",
+  "name": "@buddy-works/ssh2",
+  "version": "1.17.0-pq.1",
   "author": "Brian White <mscdex@mscdex.net>",
-  "description": "SSH2 client and server modules written in pure JavaScript for node.js",
+  "description": "SSH2 client and server modules written in pure JavaScript for node.js (fork of ssh2 with post-quantum key exchange)",
   "main": "./lib/index.js",
   "engines": {
     "node": ">=16.0.0"
@@ -44,6 +44,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "http://github.com/mscdex/ssh2.git"
+    "url": "https://github.com/buddy/ssh2.git"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

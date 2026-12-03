@@ -2,6 +2,22 @@
 
 SSH2 client and server modules written in pure JavaScript for [node.js](http://nodejs.org/).
 
+This is `@buddy-works/ssh2`, a fork of [ssh2](https://github.com/mscdex/ssh2) that can be used in its place:
+
+```json
+"ssh2": "npm:@buddy-works/ssh2@1.17.0-pq.1"
+```
+
+The version is the one of ssh2 it is based on, with a suffix of its own. What it adds:
+
+* The post-quantum hybrid key exchange `mlkem768x25519-sha256`, preferred where node has ML-KEM (v24.7.0+ built with OpenSSL 3.5+).
+* The `channelWindow` option of clients and servers, and a window that is refilled to it.
+* `accept()` of the `publickey` and `hostbased` authentication contexts checks the signature itself.
+* `destroy()` on server connections, and a client `destroy()` that also frees a half-closed socket.
+* `hostVerifier` is passed the server's identification.
+* `setNoDelay()` works before `connect()`.
+* Fixes: Ed25519 keys generated with a public key starting with a zero byte, the exit status of the SFTP subsystem ([#1492](https://github.com/mscdex/ssh2/pull/1492)), an exception on a write after the connection is gone with compression on.
+
 Development/testing is done against OpenSSH (8.7 currently).
 
 # Table of Contents
