@@ -52,3 +52,19 @@ const inputs = [
     next();
   }));
 })();
+
+// An ed25519 public key that starts with zero bytes (1 key in 256) has to
+// keep them: only the BIT STRING's unused-bits byte is not part of the key
+{
+  let leadingZero = 0;
+  for (let i = 0; i < 20000 && leadingZero < 3; ++i) {
+    const keys = generateKeyPairSync('ed25519');
+    const parsed = tryParse(keys.private);
+    const pub = parsed.getPublicSSH();
+    assert.strictEqual(pub.length, 4 + 11 + 4 + 32, 'Wrong public key length');
+    assert.deepStrictEqual(tryParse(keys.public).getPublicSSH(), pub);
+    if (pub[4 + 11 + 4] === 0x00)
+      ++leadingZero;
+  }
+  assert(leadingZero > 0, 'No key with a leading zero byte was generated');
+}
