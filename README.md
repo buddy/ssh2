@@ -984,6 +984,8 @@ You can find more examples in the `examples` directory of this repository.
 
     * **username** - _string_ - Username for authentication. **Default:** (none)
 
+* **destroy**() - _(void)_ - Drops the connection at once, without waiting for the server to close its side. Unlike `end()` this also frees a socket that is already half-closed, for example after `end()` to a server that no longer answers.
+
 * **end**() - _(void)_ - Disconnects the socket.
 
 * **exec**(< _string_ >command[, < _object_ >options], < _function_ >callback) - _(void)_ - Executes `command` on the server. `callback` has 2 parameters: < _Error_ >err, < _Channel_ >stream. Valid `options` properties are:
@@ -1214,6 +1216,8 @@ You can find more examples in the `examples` directory of this repository.
     * **srcPort** - _string_ - Source port of outgoing connection.
 
 #### Connection methods
+
+* **destroy**() - _(void)_ - Drops the client connection at once, without waiting for the client to close its side. Unlike `end()` this also frees a socket that is already half-closed, for example after `end()` to a client that no longer answers.
 
 * **end**() - _(void)_ - Closes the client connection.
 
