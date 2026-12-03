@@ -61,6 +61,35 @@ const setup = setupSimple.bind(undefined, debug);
 }
 
 {
+  const ident = 'ident-for-verifier';
+  const { server } = setup_(
+    'Verify host fingerprint (server identification passed)',
+    {
+      client: {
+        ...clientCfg,
+        hostVerifier: mustCall((key, verify, info) => {
+          assert(Buffer.isBuffer(key), 'Expected buffer');
+          assert.strictEqual(typeof verify, 'function');
+          assert.strictEqual(info.header.identRaw, `SSH-2.0-${ident}`);
+          assert.strictEqual(info.header.versions.protocol, '2.0');
+          assert.strictEqual(info.header.versions.software, ident);
+          return true;
+        }),
+      },
+      server: { ...serverCfg, ident },
+    },
+  );
+
+  server.on('connection', mustCall((conn) => {
+    conn.on('authentication', mustCall((ctx) => {
+      ctx.accept();
+    })).on('ready', mustCall(() => {
+      conn.end();
+    }));
+  }));
+}
+
+{
   const { server } = setup_(
     'Verify host fingerprint (sync success, hostHash not set)',
     {
