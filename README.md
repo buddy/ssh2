@@ -952,6 +952,8 @@ You can find more examples in the `examples` directory of this repository.
 
     * **hostVerifier** - _function_ - Function with parameters `(key[, callback])` for verifying host keys, where `key` is either a hex _string_ of the hash of the key if `hostHash` was set, otherwise it is the raw host key in _Buffer_ form. Use `utils.parseKey()` to get the host key type. Return `true` to continue with the handshake or `false` to reject and disconnect, or call `callback()` with `true` or `false` if you need to perform asynchronous verification. **Default:** (auto-accept if `hostVerifier` is not set)
 
+    * **channelWindow** - _integer_ - The receive window of each channel in bytes: how much the other side may send before it has to wait for a window adjustment. The throughput of one channel is at most this divided by the round trip time, so a larger window helps on fast links with a long round trip, at the cost of memory for data not consumed yet. From `2 * 1024 * 1024` to `2 ** 32 - 1`. **Default:** `2 * 1024 * 1024`
+
     * **keepaliveCountMax** - _integer_ - How many consecutive, unanswered SSH-level keepalive packets that can be sent to the server before disconnection (similar to OpenSSH's ServerAliveCountMax config option). **Default:** `3`
 
     * **keepaliveInterval** - _integer_ - How often (in milliseconds) to send SSH-level keepalive packets to the server (in a similar way as OpenSSH's ServerAliveInterval config option). Set to 0 to disable. **Default:** `0`
@@ -1092,6 +1094,8 @@ You can find more examples in the `examples` directory of this repository.
     * **debug** - _function_ - Set this to a function that receives a single string argument to get detailed (local) debug information. **Default:** (none)
 
     * **greeting** - _string_ - A message that is sent to clients immediately upon connection, before handshaking begins. **Note:** Most clients usually ignore this. **Default:** (none)
+
+    * **channelWindow** - _integer_ - The receive window of each channel in bytes: how much the other side may send before it has to wait for a window adjustment. The throughput of one channel is at most this divided by the round trip time, so a larger window helps on fast links with a long round trip, at the cost of memory for data not consumed yet. From `2 * 1024 * 1024` to `2 ** 32 - 1`. **Default:** `2 * 1024 * 1024`
 
     * **highWaterMark** - _integer_ - This is the `highWaterMark` to use for the parser stream. **Default:** `32 * 1024`
 
