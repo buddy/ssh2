@@ -5,7 +5,7 @@ SSH2 client and server modules written in pure JavaScript for [node.js](http://n
 This is `@buddy-works/ssh2`, a fork of [ssh2](https://github.com/mscdex/ssh2) that can be used in its place:
 
 ```json
-"ssh2": "npm:@buddy-works/ssh2@1.17.0-pq.1"
+"ssh2": "npm:@buddy-works/ssh2@1.17.0-pq.2"
 ```
 
 The version is the one of ssh2 it is based on, with a suffix of its own. What it adds:
@@ -16,6 +16,7 @@ The version is the one of ssh2 it is based on, with a suffix of its own. What it
 * `destroy()` on server connections, and a client `destroy()` that also frees a half-closed socket.
 * `hostVerifier` is passed the server's identification.
 * `setNoDelay()` works before `connect()`.
+* Servers work with OpenSSH 10 clients that use an RSA key: the answer to a key query names the algorithm of the query (`rsa-sha2-256`, `rsa-sha2-512`) instead of `ssh-rsa`, and `server-sig-algs` no longer runs `ecdsa-sha2-nistp521` and `rsa-sha2-512` together.
 * Fixes: Ed25519 keys generated with a public key starting with a zero byte, the exit status of the SFTP subsystem ([#1492](https://github.com/mscdex/ssh2/pull/1492)), an exception on a write after the connection is gone with compression on.
 
 Development/testing is done against OpenSSH (8.7 currently).

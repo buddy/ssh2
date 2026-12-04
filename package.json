@@ -1,6 +1,6 @@
 {
   "name": "@buddy-works/ssh2",
-  "version": "1.17.0-pq.1",
+  "version": "1.17.0-pq.2",
   "author": "Brian White <mscdex@mscdex.net>",
   "description": "SSH2 client and server modules written in pure JavaScript for node.js (fork of ssh2 with post-quantum key exchange)",
   "main": "./lib/index.js",
